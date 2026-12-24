@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import GirlSprite, { EYE_AHEAD, EYE_BLINK } from './GirlSprite';
 
 // Main mascot on the About intro. Pixel sprites from mascots/girl/make_girl.py.
 //
@@ -11,20 +12,18 @@ import { useEffect, useRef, useState } from 'react';
 // Layers share one 50 × 82 canvas: the body frame (idle or a wave frame), the
 // eyes (a 10-cell sheet: 9 gaze directions + a blink) and the star.
 
-const SRC = '/mascot/girl/';
 const BODY = ['idle', 'wave-1', 'wave-2', 'wave-3'] as const;
 type Body = (typeof BODY)[number];
 
 // raise, wave back and forth, lower
 const WAVE: Body[] = ['wave-3', 'wave-1', 'wave-2', 'wave-1', 'wave-2', 'wave-1', 'wave-2', 'wave-1', 'wave-3', 'idle'];
 const WAVE_STEP = 170; // ms per frame
-const BLINK = 9; // index of the blink cell in the eye sheet
 const DEAD_ZONE = 48; // px around the eyes where she keeps looking straight ahead
 
 export default function GirlMascot() {
   const root = useRef<HTMLDivElement>(null);
   const [body, setBody] = useState<Body>('idle');
-  const [gaze, setGaze] = useState(4); // 4 = straight ahead
+  const [gaze, setGaze] = useState(EYE_AHEAD);
   const [blink, setBlink] = useState(false);
   const [star, setStar] = useState(false);
 
@@ -48,7 +47,7 @@ export default function GirlMascot() {
       setGaze((dy + 1) * 3 + (dx + 1));
       // drift back to the visitor if the pointer goes quiet
       window.clearTimeout(idleTimer);
-      idleTimer = window.setTimeout(() => setGaze(4), 4000);
+      idleTimer = window.setTimeout(() => setGaze(EYE_AHEAD), 4000);
     };
 
     const blinkLoop = () => {
@@ -99,17 +98,9 @@ export default function GirlMascot() {
     };
   }, []);
 
-  const eyeCell = blink ? BLINK : gaze;
-
   return (
-    <div className="girl" ref={root} data-body={body} data-star={star || undefined} aria-hidden="true">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="girl-star" src={`${SRC}girl-star.png`} alt="" width={50} height={82} />
-      {BODY.map((b) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={b} className={`girl-body girl-${b}`} src={`${SRC}girl-${b}.png`} alt="" width={50} height={82} />
-      ))}
-      <span className="girl-eyes" style={{ backgroundPositionX: `${(eyeCell * 100) / 9}%` }} />
+    <div ref={root}>
+      <GirlSprite frames={BODY} body={body} eye={blink ? EYE_BLINK : gaze} eyes={body === 'idle'} star={star} />
     </div>
   );
 }

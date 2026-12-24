@@ -4,7 +4,7 @@ import Hero from '@/components/Hero';
 import { ArrowUpRight, CodeIcon, GitHubIcon, InstagramIcon, LanguageIcon, LinkedInIcon, MailIcon, MusicIcon } from '@/components/Icons';
 import { socials } from '@/content/site';
 
-export const metadata: Metadata = { title: 'Contact' };
+export const metadata: Metadata = { title: 'My Zones' };
 
 const icons: Record<string, React.ReactElement> = {
   LinkedIn: <LinkedInIcon />,

@@ -10,7 +10,7 @@ export const socialLinks = [
   { id: 'linkedin', label: 'LinkedIn', href: find('LinkedIn'), external: true },
   {
     id: 'mail',
-    label: find('Email') ? 'Email' : 'Contact',
+    label: find('Email') ? 'Email' : 'My Zones',
     href: find('Email') ? `mailto:${find('Email')!.replace(/^mailto:/, '')}` : '/contact/',
     external: false,
   },

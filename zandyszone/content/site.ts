@@ -32,20 +32,13 @@ export const academics = {
   college: 'Jeppiaar Engineering College, Chennai',
   cgpa: '9.0 / 10',
   cgpaNote: 'up to 6th semester',
-  // 4–5 photos for the stacked, tap-to-shuffle pile. Drop files into /public.
-  photos: [
-    { src: '/academics-1.jpg', alt: 'Academics photo 1' },
-    { src: '/academics-2.jpg', alt: 'Academics photo 2' },
-    { src: '/academics-3.jpg', alt: 'Academics photo 3' },
-    { src: '/academics-4.jpg', alt: 'Academics photo 4' },
-    { src: '/academics-5.jpg', alt: 'Academics photo 5' },
-  ],
-  // What you learned and did during college.
+  // What you learned and did during college: each item is shown with its photo
+  // (drop the photo files into /public with these names).
   highlights: [
-    { title: 'Placeholder: a subject that clicked', text: 'Placeholder: one or two lines on a course or topic you enjoyed and what it taught you.' },
-    { title: 'Placeholder: a college project', text: 'Placeholder: a project, paper or lab work you are proud of, in a sentence or two.' },
-    { title: 'Placeholder: clubs and events', text: 'Placeholder: symposiums, hackathons, clubs or events you took part in or helped run.' },
-    { title: 'Placeholder: self-learning', text: 'Placeholder: things you picked up on your own alongside the syllabus.' },
+    { title: 'Placeholder: a subject that clicked', text: 'Placeholder: one or two lines on a course or topic you enjoyed and what it taught you.', photo: '/academics-1.jpg' },
+    { title: 'Placeholder: a college project', text: 'Placeholder: a project, paper or lab work you are proud of, in a sentence or two.', photo: '/academics-2.jpg' },
+    { title: 'Placeholder: clubs and events', text: 'Placeholder: symposiums, hackathons, clubs or events you took part in or helped run.', photo: '/academics-3.jpg' },
+    { title: 'Placeholder: self-learning', text: 'Placeholder: things you picked up on your own alongside the syllabus.', photo: '/academics-4.jpg' },
   ],
 };
 
@@ -95,7 +88,8 @@ export type Project = {
   detail: string;
   tech: string[];
   live: string;
-  repo: string | null;
+  repo: string | null; // GitHub repository; null shows "coming soon"
+  readme: string | null; // the README itself (e.g. …/blob/main/README.md); null shows "coming soon"
   image: string;
 };
 
@@ -111,7 +105,8 @@ export const projects: Project[] = [
       'A multi-agent AI system where specialised agents analyse GitHub repositories for architecture, security, and code quality, using real-time SSE communication, Bandit-based security analysis, and consensus-driven decision making.',
     tech: ['Next.js', 'FastAPI', 'Groq / Llama-3.3-70B', 'PostgreSQL', 'Bandit', 'SSE'],
     live: 'https://dev-council-ai.netlify.app',
-    repo: null,
+    repo: null, // ⚠ missing
+    readme: null, // ⚠ missing
     image: '/dev-council.png',
   },
   {
@@ -124,7 +119,8 @@ export const projects: Project[] = [
       'A RAG-based chatbot using a Groq LLM with vector search (FAISS) and a FastAPI backend for context-aware, retrieval-augmented responses.',
     tech: ['Next.js', 'FastAPI', 'Python', 'Groq', 'FAISS', 'Sentence Transformers', 'Tailwind', 'Netlify'],
     live: 'https://neurocopilot.netlify.app/login',
-    repo: null,
+    repo: null, // ⚠ missing
+    readme: null, // ⚠ missing
     image: '/neuro.png',
   },
   {
@@ -137,7 +133,8 @@ export const projects: Project[] = [
       'An AI agent system for content strategy generation, using a multi-stage pipeline for decision-making, simulation, and feedback-driven refinement.',
     tech: ['React', 'FastAPI', 'LangChain', 'Groq', 'Python', 'Vercel'],
     live: 'https://reachcraft.netlify.app/',
-    repo: null,
+    repo: null, // ⚠ missing
+    readme: null, // ⚠ missing
     image: '/reachcraft.png',
   },
   {
@@ -150,7 +147,8 @@ export const projects: Project[] = [
       'A serverless notes and file-sharing platform with authentication, CRUD operations, search, sharing, notifications, and event-driven workflows.',
     tech: ['Next.js', 'AWS Lambda', 'API Gateway', 'DynamoDB', 'S3', 'Cognito', 'TypeScript', 'Vercel'],
     live: 'https://notestack-tawny.vercel.app/',
-    repo: null,
+    repo: null, // ⚠ missing
+    readme: null, // ⚠ missing
     image: '/notestack.png',
   },
 ];
@@ -288,14 +286,15 @@ export const aboutOutro = {
 
 export const sketchbook = {
   title: 'Carbon Copies of My Sketchbook',
-  // Add one entry per sketch as individual files arrive (title/date optional).
+  // One entry per notebook page, in order. These five are sample drawings
+  // (public/sketchbook/sketch-1…5.svg): swap in scans of your own pages, e.g.
+  // '/sketchbook/page-1.jpg', and write your own title and note for each.
   sketches: [
-    {
-      src: '/gallery.png',
-      title: 'A page of studies',
-      alt: "A page of pencil and ink sketches: a Buddha study, a ship's anchor, and several anime character portraits.",
-      ratio: '1591 / 921',
-    },
+    { src: '/sketchbook/sketch-1.svg', title: 'Sleepy cat', note: 'Placeholder: a line about this sketch.', alt: 'Sample sketch: a round cat curled up asleep.' },
+    { src: '/sketchbook/sketch-2.svg', title: 'Sunflower study', note: 'Placeholder: a line about this sketch.', alt: 'Sample sketch: a sunflower with two leaves.' },
+    { src: '/sketchbook/sketch-3.svg', title: 'Mountain lake', note: 'Placeholder: a line about this sketch.', alt: 'Sample sketch: mountains and pine trees over a still lake.' },
+    { src: '/sketchbook/sketch-4.svg', title: 'Coffee break', note: 'Placeholder: a line about this sketch.', alt: 'Sample sketch: a steaming mug with a heart, and a cookie.' },
+    { src: '/sketchbook/sketch-5.svg', title: 'Ringed planet', note: 'Placeholder: a line about this sketch.', alt: 'Sample sketch: a ringed planet among stars.' },
   ],
 };
 

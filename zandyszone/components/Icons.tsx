@@ -15,23 +15,40 @@ const base = (size = 24) => ({
 export const HomeIcon = ({ size }: P) => (
   <svg {...base(size)}><path d="M4 11.5 12 5l8 6.5" /><path d="M6.5 10v9h11v-9" /><path d="M10.5 19v-4.5h3V19" /></svg>
 );
-export const AboutIcon = ({ size }: P) => (
-  <svg {...base(size)}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="10" r="3" /><path d="M6.8 18.2c1.2-2 3-3 5.2-3s4 1 5.2 3" /></svg>
-);
 export const WorkIcon = ({ size }: P) => (
   <svg {...base(size)}><rect x="3.5" y="7" width="17" height="12.5" rx="2.5" /><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" /><path d="M3.5 12.5h17" /></svg>
 );
 export const StackIcon = ({ size }: P) => (
   <svg {...base(size)}><path d="m12 4 8.5 4.5L12 13 3.5 8.5Z" /><path d="m3.5 12.5 8.5 4.5 8.5-4.5" /><path d="m3.5 16.5 8.5 4.5 8.5-4.5" /></svg>
 );
-export const TrophyIcon = ({ size }: P) => (
-  <svg {...base(size)}><path d="M8 4h8v5a4 4 0 0 1-8 0Z" /><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5" /><path d="M16 6h3v1.5a3 3 0 0 1-3 3" /><path d="M12 13v4" /><path d="M8.5 20h7" /><path d="M10 17h4v3h-4z" /></svg>
+/** A star with a short shine line in each of the five gaps between its points. */
+export const StarIcon = ({ size }: P) => (
+  <svg {...base(size)}>
+    <path d="M12 6.2l1.6 4.1 4.5.3-3.4 2.9 1.1 4.3-3.8-2.4-3.8 2.4 1.1-4.3-3.4-2.9 4.5-.3Z" />
+    <path d="M16.9 5.8l1.3-1.8M20 15.2l2.1.7M12 21v2.2M4 15.2l-2.1.7M7.1 5.8 5.8 4" />
+  </svg>
 );
-export const PencilIcon = ({ size }: P) => (
-  <svg {...base(size)}><path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L9 18l-4 1 1-4Z" /><path d="M3 21.5h3" strokeDasharray="1 2.5" /></svg>
-);
-export const ChatIcon = ({ size }: P) => (
-  <svg {...base(size)}><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.6A8 8 0 1 1 20.5 11.5Z" /><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01" /></svg>
+/** A paint palette (thumb hole, three dabs of paint) with a paintbrush standing in front of it. */
+export const ArtIcon = ({ size }: P) => (
+  <svg {...base(size)}>
+    <defs>
+      {/* the palette's lines stop short of the brush, so the brush sits in front */}
+      <mask id="art-brush">
+        <rect width="24" height="24" fill="#fff" />
+        <path d="M19.8 22.6 17.6 10.4 17.2 8 16.2 1.8" stroke="#000" strokeWidth="4.6" strokeLinecap="round" />
+      </mask>
+    </defs>
+    <g mask="url(#art-brush)">
+      <path d="M10.6 20.6c-4.6 0-8.2-3.2-8.2-7.6S6.3 4.6 11 4.6c4.6 0 8.4 2.4 8.4 5.4 0 1.9-1.6 2.4-3 2.6-1.2.2-1.6 1.1-1 2.2.8 1.5.3 3.4-1.4 4.4-1.1.7-2 1.4-3.4 1.4Z" />
+      <ellipse cx="8" cy="9.6" rx="2.3" ry="1.5" transform="rotate(-12 8 9.6)" />
+      <g fill="currentColor" stroke="none">
+        <ellipse cx="5.4" cy="13.6" rx="1.1" ry=".9" /><ellipse cx="7.6" cy="16.9" rx="1.1" ry=".9" /><ellipse cx="11.2" cy="17.4" rx="1.1" ry=".9" />
+      </g>
+    </g>
+    <path d="M19.8 22.4 17.9 11.2" />
+    <path d="M17.9 11.2h-1.5l-.4-2.4h2.2Z" strokeWidth="1.4" />
+    <path d="M16.2 8.8c-.5-2.2-.3-4.5.3-6.8.8 2 1.2 4.3 1.2 6.8Z" fill="currentColor" />
+  </svg>
 );
 export const CodeIcon = ({ size }: P) => (
   <svg {...base(size)}><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15" /></svg>
@@ -59,6 +76,21 @@ export const MenuIcon = ({ size }: P) => (
 );
 export const CloseIcon = ({ size }: P) => (
   <svg {...base(size)}><path d="M6 6l12 12" /><path d="M18 6 6 18" /></svg>
+);
+/** A ringed planet: the ring's far side breaks off behind the planet, its near side runs in front. */
+export const SaturnIcon = ({ size }: P) => (
+  <svg {...base(size)}>
+    <g transform="rotate(-20 12 12)">
+      <circle cx="12" cy="12" r="5.5" />
+      <path d="M2 12A10 3.2 0 0 1 7.3 9.2M16.7 9.2A10 3.2 0 0 1 22 12A10 3.2 0 0 1 2 12" />
+    </g>
+  </svg>
+);
+export const DocIcon = ({ size }: P) => (
+  <svg {...base(size)}><path d="M7 3.5h7l4.5 4.5v11A1.5 1.5 0 0 1 17 20.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5Z" /><path d="M13.5 3.5V8.5h5" /><path d="M8.5 12.5h7M8.5 16h5" /></svg>
+);
+export const GlobeIcon = ({ size }: P) => (
+  <svg {...base(size)}><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17" /><path d="M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5S9.6 5.9 12 3.5Z" /></svg>
 );
 export const ArrowRight =({ size = 18 }: P) => (
   <svg {...base(size)}><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>

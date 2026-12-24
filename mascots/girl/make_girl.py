@@ -8,6 +8,9 @@ one art pixel about 8.2 x 8.1 screen pixels. This script:
   3. builds the frames:
        girl-idle.png        pose 1, arms down
        girl-wave-1..3.png   pose 1 with the right arm (her left) raised, three wave angles
+       girl-walk-l/r.png    one foot lifted, for a two-frame walk (Work page road)
+       girl-back-*.png      her back (drawn from pose 1's outline): idle, walk-l, walk-r
+       girl-head.png        her head, 42 x 42 (the About icon in the side rail)
        girl-eyes.png        eye overlay sheet: 9 gaze directions + 1 blink, side by side
        girl-star.png        the sparkle star from pose 2
      All frames share one canvas, so they stack exactly.
@@ -132,6 +135,17 @@ def wave_frame(angle):
     return im
 
 
+def walk_frame(leg):
+    """Pose 1 with one foot lifted a pixel: 'l' (viewer's left leg) or 'r'."""
+    im = base.copy()
+    p = im.load()
+    x0, x1 = (13, 20) if leg == 'l' else (22, 29)
+    for y in range(58, 72):
+        for x in range(x0, x1 + 1):
+            p[P(x, y)] = b[P(x, y + 1)] if y < 71 else (0, 0, 0, 0)
+    return im
+
+
 # ── eyes: gaze sheet ──────────────────────────────────────────────────────────
 # Each eye's opening below the lash line (pose-1 coords, inclusive).
 EYES = [(11, 16), (26, 32)]
@@ -187,6 +201,59 @@ for y in range(0, P(0, 4)[1]):            # everything above the top of the head
         if c[3] and c[0] > 200 and c[2] < 200:   # yellow-ish
             st[x, y] = c
 
+# ── back view (walking away, up the Work page's road) ──────────────────────────
+# No source pose shows her back, so it is drawn from pose 1's silhouette: the
+# head becomes the back of her hair, which also falls over her shoulders and back
+# down to the ends of her side curls; below that, the sweater and legs as before.
+def back_view():
+    im = base.copy()
+    p = im.load()
+    # hair palette, darkest to lightest, from the hair above her face
+    hair = sorted({b[x, y] for y in range(10, 22) for x in range(8, 40)
+                   if b[x, y][3] and b[x, y][0] > b[x, y][2] and 25 < lum(b[x, y]) < 140}, key=lum)
+    pick = lambda f: hair[int(f * (len(hair) - 1))]
+    EDGE, DARK, MID, LIGHT = pick(0), pick(.3), pick(.55), pick(.88)
+    solid = lambda x, y: 0 <= x < CW and 0 <= y < CH and b[x, y][3]
+    mask = set()
+    for y in range(CH):
+        for x in range(CW):
+            if not solid(x, y):
+                # pin-holes between the curls (white specks cleared from pose 1)
+                if not (y <= 59 and solid(x - 1, y) and any(solid(x + k, y) for k in (1, 2))):
+                    continue
+            if y <= 44:
+                mask.add((x, y))                       # the whole head
+            elif y <= 59:
+                # hair over the back: between the outer curls, down to a wavy hem
+                hem = 55 + (0, 1, 2, 1)[x % 4]
+                inner = P(10, 0)[0] <= x <= P(34, 0)[0]
+                if not inner or y <= hem:
+                    mask.add((x, y))
+    top = {x: min(y for (xx, y) in mask if xx == x) for x, _ in mask}
+    for x, y in mask:
+        edge = any((x + dx, y + dy) not in mask for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        near = any((x + dx, y + dy) not in mask for dx, dy in ((2, 0), (-2, 0), (0, 2)))
+        strand = y > top[x] + 9 and (x + round(1.5 * math.sin(y / 4))) % 6 == 0
+        d = y - top[x]                                  # depth below the top of her head
+        shine = 6 <= d <= 7 and 12 <= x <= 37
+        p[x, y] = EDGE if edge else DARK if (near or strand) else LIGHT if shine else MID
+    # her hands at her sides show from behind too; nothing else needs changing
+    return im
+
+
+back = back_view()
+
+
+def back_walk(leg):
+    im = back.copy()
+    p, q = im.load(), back.load()
+    x0, x1 = (13, 20) if leg == 'l' else (22, 29)
+    for y in range(58, 72):
+        for x in range(x0, x1 + 1):
+            p[P(x, y)] = q[P(x, y + 1)] if y < 71 else (0, 0, 0, 0)
+    return im
+
+
 # ── write ─────────────────────────────────────────────────────────────────────
 os.makedirs(OUT, exist_ok=True)
 files = {
@@ -194,8 +261,14 @@ files = {
     'girl-wave-1.png': wave_frame(54),
     'girl-wave-2.png': wave_frame(66),
     'girl-wave-3.png': wave_frame(40),
+    'girl-walk-l.png': walk_frame('l'),
+    'girl-walk-r.png': walk_frame('r'),
+    'girl-back-idle.png': back,
+    'girl-back-walk-l.png': back_walk('l'),
+    'girl-back-walk-r.png': back_walk('r'),
     'girl-eyes.png': sheet,
     'girl-star.png': star,
+    'girl-head.png': base.crop((4, 8, 46, 50)),   # head and collar, 42 x 42: the About icon in the side rail
 }
 for name, im in files.items():
     im.save(os.path.join(OUT, name))

@@ -11,6 +11,7 @@ export default function Hero({
   visual,
   facts,
   compact = false,
+  titleClassName = '',
 }: {
   eyebrow?: string;
   title: React.ReactNode;
@@ -20,6 +21,7 @@ export default function Hero({
   visual?: React.ReactNode;
   facts?: string[];
   compact?: boolean;
+  titleClassName?: string;
 }) {
   const ext = (e?: boolean) => (e ? { target: '_blank', rel: 'noreferrer' } : {});
   return (
@@ -27,7 +29,7 @@ export default function Hero({
       <div className={`hero-grid ${visual ? '' : 'hero-grid-single'}`}>
         <div className="hero-copy">
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-          <h1 className="display">{title}</h1>
+          <h1 className={`display ${titleClassName}`}>{title}</h1>
           {lede && <p className="lede">{lede}</p>}
           {(cta || secondary) && (
             <div className="hero-actions">

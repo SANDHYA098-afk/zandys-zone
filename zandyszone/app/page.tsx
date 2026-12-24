@@ -1,9 +1,10 @@
 import Shell from '@/components/Shell';
 import GirlMascot from '@/components/GirlMascot';
 import SweepMark from '@/components/SweepMark';
-import Frame from '@/components/Frame';
 import TypeIntro from '@/components/TypeIntro';
-import PhotoStack from '@/components/PhotoStack';
+import StudyMascot from '@/components/StudyMascot';
+import LearnedDeck from '@/components/LearnedDeck';
+import Frame from '@/components/Frame';
 import { about, aboutOutro, academics, beyond } from '@/content/site';
 
 // About page (home). Order: typed intro + mascot → about me → academics → beyond → hook.
@@ -39,11 +40,7 @@ export default function Home() {
         <div className="wrap">
           <h2 className="subhead">Academics</h2>
           <div className="academics-grid">
-            <PhotoStack label="Academics photos">
-              {academics.photos.map((p) => (
-                <Frame key={p.src} src={p.src} alt={p.alt} ratio="4 / 3" />
-              ))}
-            </PhotoStack>
+            <StudyMascot />
             <div>
               <p className="academics-degree">{academics.degree}</p>
               <dl className="facts-list">
@@ -55,14 +52,11 @@ export default function Home() {
           </div>
 
           <h3 className="mini-head">What I learned &amp; did</h3>
-          <ul className="grid-2 learned">
+          <LearnedDeck items={academics.highlights}>
             {academics.highlights.map((h) => (
-              <li key={h.title} className="card">
-                <h4 className="h3">{h.title}</h4>
-                <p className="muted">{h.text}</p>
-              </li>
+              <Frame key={h.photo} src={h.photo} alt={h.title} ratio="4 / 3" />
             ))}
-          </ul>
+          </LearnedDeck>
         </div>
       </section>
 

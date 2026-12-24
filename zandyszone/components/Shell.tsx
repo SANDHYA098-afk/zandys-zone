@@ -1,6 +1,7 @@
 import { identity } from '@/content/site';
 import Rail, { type Section } from './Rail';
 import { InlineScript } from './InlineScript';
+import GameCursor from './GameCursor';
 import { socialLinks } from './socialLinks';
 import { GitHubIcon, LinkedInIcon, MailIcon } from './Icons';
 
@@ -16,15 +17,31 @@ const github = socialLinks.find((l) => l.id === 'github')?.href;
 
 // Page chrome: floating rail, top-right pill, footer with social links.
 // Runs before the first paint on the About page: marks the intro as playing, so
-// CSS hides the letters (and the menu) until TypeIntro types them in. Plays on
-// every visit. Without JavaScript this never runs and the full greeting shows.
-const introScript = `document.documentElement.dataset.intro='play'`;
+// CSS hides the letters (and the menu) until TypeIntro types them in. Plays once
+// per browser session (sessionStorage); later visits get 'done' and the greeting
+// shows straight away. Without JavaScript this never runs and the full greeting shows.
+const introScript = `(function(){var d=document.documentElement,k='zz-intro-seen';try{if(sessionStorage.getItem(k)){d.dataset.intro='done';return}sessionStorage.setItem(k,'1')}catch(e){}d.dataset.intro='play'})()`;
+// Same idea on the Work page: the laptop loading screen and the scroll reveals.
+// With reduced motion the loader is skipped ('done'); reveals still apply.
+const sceneScript = `document.documentElement.dataset.scene=matchMedia('(prefers-reduced-motion: reduce)').matches?'done':'play'`;
 
-export default function Shell({ active, intro = false, children }: { active?: Section; intro?: boolean; children: React.ReactNode }) {
+export default function Shell({
+  active,
+  intro = false,
+  scene = false,
+  children,
+}: {
+  active?: Section;
+  intro?: boolean;
+  scene?: boolean;
+  children: React.ReactNode;
+}) {
   return (
     <>
       {intro && <InlineScript html={introScript} />}
+      {scene && <InlineScript html={sceneScript} />}
       <a href="#main" className="skip">Skip to content</a>
+      <GameCursor />
 
       <Rail active={active} />
 

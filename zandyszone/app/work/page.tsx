@@ -1,49 +1,76 @@
 import type { Metadata } from 'next';
 import Shell from '@/components/Shell';
-import Hero from '@/components/Hero';
 import Frame from '@/components/Frame';
-import PolaroidStack from '@/components/PolaroidStack';
-import { ArrowRight } from '@/components/Icons';
+import WorkLoader from '@/components/WorkLoader';
+import HeroDesk from '@/components/HeroDesk';
+import Pipeline from '@/components/Pipeline';
+import ScrollReveal from '@/components/ScrollReveal';
+import { ArrowUpRight, DocIcon, GitHubIcon, GlobeIcon } from '@/components/Icons';
 import { experience, projects } from '@/content/site';
 
 export const metadata: Metadata = { title: 'Work' };
 
-export default function Work() {
-  return (
-    <Shell active="work">
-      <Hero
-        eyebrow="| The Projects"
-        title={<>Things I&apos;ve <span className="mark">built.</span></>}
-        lede="Four live projects across AI agents, retrieval and serverless cloud, plus two internships shipping production sites."
-        cta={{ href: '#projects', label: 'Browse projects' }}
-        secondary={{ href: '#experience', label: 'Jump to experience' }}
-        visual={
-          <PolaroidStack
-            images={[
-              { src: projects[2].image, alt: `${projects[2].title} screenshot`, ratio: '1917 / 911' },
-              { src: projects[0].image, alt: '', ratio: '1917 / 892' },
-              { src: projects[3].image, alt: '', ratio: '1917 / 910' },
-            ]}
-          />
-        }
-        facts={['All four deployed', `${experience.length} internships`, 'Next.js · FastAPI · AWS · Groq']}
-      />
+// Work page. Order: loading screen (mascot types at her laptop, which shows the
+// projects, then reveals the page) → title → projects (slide in from alternating
+// sides; each has its title, a short description, the tech stack, and links to the
+// live site, the GitHub repo and the README) → internships (a road the mascot
+// walks down as you scroll).
 
-      <section className="section" id="projects">
+/** A project link, or a greyed-out "coming soon" placeholder when there's no URL yet. */
+function ProjectLink({ href, label, icon }: { href: string | null; label: string; icon: React.ReactNode }) {
+  if (!href)
+    return (
+      <span className="proj-link is-soon" title={`${label}: link coming soon`}>
+        {icon} {label} <small>soon</small>
+      </span>
+    );
+  return (
+    <a className="proj-link" href={href} target="_blank" rel="noreferrer">
+      {icon} {label} <ArrowUpRight size={14} />
+    </a>
+  );
+}
+export default function Work() {
+  const works = projects.map(({ title, kind }) => ({ title, kind }));
+  return (
+    <Shell active="work" scene>
+      <WorkLoader works={works} />
+      <ScrollReveal />
+
+      <section className="work-hero">
+        <div className="work-hero-copy">
+          <p className="eyebrow">| The Projects</p>
+          <h1 className="display work-title">
+            Things I&apos;ve <span className="mark">built.</span>
+          </h1>
+        </div>
+        <HeroDesk />
+      </section>
+
+      <section className="section projects-section" id="projects">
         <div className="wrap">
-          <div className="grid-2" style={{ rowGap: 72 }}>
+          <ol className="proj-list">
             {projects.map((p, i) => (
-              <a key={p.id} href={`/work/${p.id}/`} className="project-card">
-                <Frame src={p.image} alt={`${p.title} screenshot`} ratio="1917 / 900" />
-                <div>
+              <li key={p.id} className="proj-row" data-reveal data-side={i % 2 ? 'right' : 'left'}>
+                <a href={p.live} className="proj-media" target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+                  <Frame src={p.image} alt="" ratio="1917 / 900" />
+                </a>
+                <div className="proj-copy">
                   <p className="kind">{String(i + 1).padStart(2, '0')} · {p.kind}</p>
-                  <h3>{p.title}</h3>
-                  <p className="muted" style={{ marginTop: 12, maxWidth: '52ch' }}>{p.blurb}</p>
+                  <h2 className="proj-title">{p.title}</h2>
+                  <p className="muted">{p.blurb}</p>
+                  <div className="chips">
+                    {p.tech.map((t) => <span key={t} className="chip">{t}</span>)}
+                  </div>
+                  <div className="proj-links">
+                    <ProjectLink href={p.live} label="Live site" icon={<GlobeIcon size={18} />} />
+                    <ProjectLink href={p.repo} label="GitHub" icon={<GitHubIcon size={18} />} />
+                    <ProjectLink href={p.readme} label="README" icon={<DocIcon size={18} />} />
+                  </div>
                 </div>
-                <span className="go">Case study <ArrowRight size={16} /></span>
-              </a>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -55,14 +82,11 @@ export default function Work() {
               <h2 className="h2">Where I&apos;ve shipped</h2>
             </div>
           </div>
-          <div className="timeline">
-            {experience.map((job) => (
-              <article key={job.org} className="job">
-                <div>
+          <Pipeline>
+            {experience.map((job, i) => (
+              <article key={job.org} className="road-stop" data-side={i % 2 ? 'right' : 'left'}>
+                <div className="road-card">
                   <p className="job-dates">{job.dates}</p>
-                  <p className="muted">{job.org}</p>
-                </div>
-                <div>
                   <h3 className="h3">{job.role}, {job.org.replace(/ \(.*\)$/, '')}</h3>
                   <ul className="points">
                     {job.points.map((pt) => <li key={pt}>{pt}</li>)}
@@ -78,7 +102,7 @@ export default function Work() {
                 </div>
               </article>
             ))}
-          </div>
+          </Pipeline>
         </div>
       </section>
     </Shell>
